@@ -1,0 +1,190 @@
+# ============================================================
+# Portfolio Optimizer — Default Configuration
+# Quantitative Research Platform
+# ============================================================
+
+# ─── Universe ────────────────────────────────────────────────
+universe:
+  default_tickers:
+    # US Large-Cap Equities
+    - AAPL
+    - MSFT
+    - GOOGL
+    - AMZN
+    - NVDA
+    - META
+    - TSLA
+    - BRK-B
+    - UNH
+    - JNJ
+    - V
+    - XOM
+    - JPM
+    - PG
+    - MA
+    - HD
+    - CVX
+    - MRK
+    - ABBV
+    - PEP
+    # Technology
+    - AVGO
+    - ADBE
+    - CSCO
+    - CRM
+    - AMD
+    - INTC
+    - ORCL
+    - QCOM
+    - TXN
+    - IBM
+    # Financials
+    - BAC
+    - WFC
+    - GS
+    - MS
+    - C
+    - AXP
+    - BLK
+    - SPGI
+    - CME
+    - ICE
+    # Healthcare
+    - LLY
+    - TMO
+    - DHR
+    - ISRG
+    - BSX
+    - MDT
+    - SYK
+    - ZTS
+    - REGN
+    - VRTX
+    # Energy
+    - EOG
+    - SLB
+    - COP
+    - MPC
+    - PSX
+    # Consumer
+    - KO
+    - MCD
+    - NKE
+    - SBUX
+    - TGT
+    - COST
+    - WMT
+    - AMGN
+    - GILD
+    - BIIB
+    # Industrials
+    - HON
+    - UPS
+    - CAT
+    - GE
+    - BA
+    - LMT
+    - RTX
+    - DE
+    - MMM
+    - EMR
+    # Real Estate / Utilities
+    - AMT
+    - PLD
+    - NEE
+    - DUK
+    - SO
+    # Communications
+    - VZ
+    - T
+    - DIS
+    - NFLX
+    - CMCSA
+
+  benchmark: "SPY"
+  risk_free_rate: 0.0525  # 5.25% (approximate US T-Bill rate)
+
+# ─── Data ────────────────────────────────────────────────────
+data:
+  start_date: "2018-01-01"
+  end_date: null           # null = today
+  frequency: "1d"          # 1d | 1wk | 1mo
+  min_history_days: 252    # ~1 year of trading days
+
+# ─── Returns ─────────────────────────────────────────────────
+returns:
+  method: "log"            # log | simple | excess
+  annualization_factor: 252
+
+# ─── Covariance ──────────────────────────────────────────────
+covariance:
+  method: "ledoit_wolf"    # sample | ledoit_wolf | oracle | oas | shrinkage
+  annualization_factor: 252
+  returns_model: "mean_historical_return"  # mean_historical_return | ema_historical_return | capm_return
+
+# ─── Portfolio Constraints ───────────────────────────────────
+constraints:
+  # Weight bounds
+  max_weight: 0.10          # Maximum single-asset weight (10%)
+  min_weight: 0.001         # Minimum non-zero weight (0.1%)
+  # Leverage
+  max_leverage: 1.0         # 1.0 = long-only, >1.0 = leveraged
+  # Portfolio mode
+  long_only: true
+  # Concentration
+  max_assets: 50            # Maximum number of holdings
+  min_assets: 10            # Minimum number of holdings
+  # Turnover
+  turnover_limit: 0.30      # Maximum portfolio turnover per rebalance
+  # Cash
+  cash_allocation: 0.02     # 2% cash buffer
+
+  sector_limits:
+    Technology: 0.35
+    Healthcare: 0.20
+    Financials: 0.20
+    Energy: 0.15
+    "Consumer Discretionary": 0.20
+    "Consumer Staples": 0.20
+    Industrials: 0.20
+    "Communication Services": 0.20
+    Utilities: 0.10
+    "Real Estate": 0.10
+    Materials: 0.10
+
+# ─── Optimization ────────────────────────────────────────────
+optimization:
+  default_objective: "max_sharpe"
+  risk_aversion: 1.0        # Lambda for mean-variance utility
+  target_return: 0.12       # Annual target return (12%)
+  target_volatility: 0.15   # Annual target volatility (15%)
+  solver: "CLARABEL"        # CLARABEL | SCS | ECOS
+
+# ─── Backtesting ─────────────────────────────────────────────
+backtesting:
+  rebalance_frequency: "monthly"   # monthly | quarterly | annual | weekly
+  initial_capital: 1_000_000       # $1 million
+  transaction_cost_bps: 10         # 10 basis points
+  slippage_bps: 5                  # 5 basis points
+  start_date: "2019-01-01"
+  end_date: null
+
+# ─── Risk ────────────────────────────────────────────────────
+risk:
+  var_confidence: 0.95       # VaR / CVaR confidence level
+  drawdown_window: 252       # Rolling max drawdown window
+  rolling_window: 63         # ~3-month rolling window
+
+# ─── Visualization ───────────────────────────────────────────
+visualization:
+  theme: "plotly_dark"
+  color_palette:
+    - "#00D4FF"
+    - "#FF6B6B"
+    - "#4ECDC4"
+    - "#FFE66D"
+    - "#A8E6CF"
+    - "#FF8B94"
+    - "#B4A7D6"
+    - "#F9C74F"
+  frontier_points: 200

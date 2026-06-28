@@ -1,0 +1,108 @@
+# Sector classification map (GICS-based)
+# Used for sector exposure constraints and attribution
+
+sectors:
+  Technology:
+    - AAPL
+    - MSFT
+    - NVDA
+    - META
+    - AVGO
+    - ADBE
+    - CSCO
+    - CRM
+    - AMD
+    - INTC
+    - ORCL
+    - QCOM
+    - TXN
+    - IBM
+    - GOOGL
+
+  Financials:
+    - BRK-B
+    - V
+    - JPM
+    - MA
+    - BAC
+    - WFC
+    - GS
+    - MS
+    - C
+    - AXP
+    - BLK
+    - SPGI
+    - CME
+    - ICE
+
+  Healthcare:
+    - UNH
+    - JNJ
+    - MRK
+    - ABBV
+    - LLY
+    - TMO
+    - DHR
+    - ISRG
+    - BSX
+    - MDT
+    - SYK
+    - ZTS
+    - REGN
+    - VRTX
+    - AMGN
+    - GILD
+    - BIIB
+
+  Energy:
+    - XOM
+    - CVX
+    - EOG
+    - SLB
+    - COP
+    - MPC
+    - PSX
+
+  "Consumer Discretionary":
+    - AMZN
+    - TSLA
+    - HD
+    - NKE
+    - MCD
+    - SBUX
+    - TGT
+    - COST
+
+  "Consumer Staples":
+    - PG
+    - PEP
+    - KO
+    - WMT
+
+  Industrials:
+    - HON
+    - UPS
+    - CAT
+    - GE
+    - BA
+    - LMT
+    - RTX
+    - DE
+    - MMM
+    - EMR
+
+  "Communication Services":
+    - VZ
+    - T
+    - DIS
+    - NFLX
+    - CMCSA
+
+  Utilities:
+    - NEE
+    - DUK
+    - SO
+
+  "Real Estate":
+    - AMT
+    - PLD
